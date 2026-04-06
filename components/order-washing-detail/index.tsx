@@ -95,8 +95,11 @@ const WashingOrderDetailsDialog: React.FC<WashingOrderDetailsDialogProps> = ({
   const isInProgress = tab === 'inprogress';
   const token = Cookies.get('access_token');
 
-  // Generate QR code URL
-  const trackingUrl = `https://octo-mobile.vercel.app/tracking/track/${data?.code_order}?token=${token}&domain=ilovefedor.store`;
+  // Generate QR code URL - используем переменные окружения
+  const trackingAppUrl =
+    process.env.NEXT_PUBLIC_TRACKING_APP_URL || 'https://octo-mobile.vercel.app';
+  const domain = process.env.NEXT_PUBLIC_DOMAIN || 'ilovetalgat.cfd';
+  const trackingUrl = `${trackingAppUrl}/tracking/track/${data?.code_order}?token=${token}&domain=${domain}`;
 
   const onStart = async (id: number) => {
     try {

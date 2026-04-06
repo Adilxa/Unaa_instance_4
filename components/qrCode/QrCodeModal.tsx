@@ -48,7 +48,12 @@ const QrCodeModal: React.FC<QrCodeModalProps> = ({
   // Create the tracking URL using a path parameter (most reliable with QR codes)
   const token = Cookies.get('access_token');
   console.log(websocketId);
-  const trackingUrl = `https://octo-mobile.vercel.app/tracking/track/${orderDetails?.code_order}?token=${token}&domain=ilovetalgat.cfd`;
+
+  // Используем переменные окружения для URL-ов
+  const trackingAppUrl =
+    process.env.NEXT_PUBLIC_TRACKING_APP_URL || 'https://octo-mobile.vercel.app';
+  const domain = process.env.NEXT_PUBLIC_DOMAIN || 'ilovetalgat.cfd';
+  const trackingUrl = `${trackingAppUrl}/tracking/track/${orderDetails?.code_order}?token=${token}&domain=${domain}`;
 
   const copyToClipboard = () => {
     navigator.clipboard.writeText(trackingUrl);

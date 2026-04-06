@@ -1,10 +1,8 @@
 import axios from 'axios';
 import Cookies from 'js-cookie';
 
-// const BASE_URL = 'https://ilovefedor.store/';
-
-const BASE_URL = 'https://ilovetalgat.cfd/';
-
+// Получаем BASE_URL из переменных окружения
+const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'https://ilovetalgat.cfd/';
 
 const $api = axios.create({
   baseURL: BASE_URL,
